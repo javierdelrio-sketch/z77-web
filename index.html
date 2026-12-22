@@ -14,96 +14,19 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/icono-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<style>
-  :root{
-    --bg:#1E2124; --panel:#262A2E; --line:#353A3F; --text:#F3EEE4; --muted:#A7ACA3; --green:#56694A; --green2:#A9B98F; --fluor:#D4FF1F;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--text);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  a{color:inherit}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-  .mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
-
-  .topbar{background:var(--green);color:var(--text);text-align:center;padding:8px 16px;border-bottom:3px solid var(--fluor)}
-  header{border-bottom:1px solid var(--line)}
-  header .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
-  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;font-size:20px;letter-spacing:.06em}
-  .brand img{height:34px;width:auto;display:block}
-  .hlogo{position:relative;display:block;width:min(360px,72vw);height:auto;margin-bottom:30px}
-  .cita{position:relative;margin-top:30px;max-width:620px;padding:18px 20px;border-left:3px solid var(--fluor);background:var(--panel);font-size:clamp(17px,2vw,20px);line-height:1.45}
-  .btn.cita-btn{font-size:16px;padding:16px 30px 15px}
-  header .btn.cita-hd{display:inline-block}
-  .btn{display:inline-block;background:var(--green);color:var(--text);text-decoration:none;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:14px;padding:14px 22px 11px;border:1px solid var(--green);border-bottom:3px solid var(--fluor);transition:background .2s,color .2s}
-  .btn:hover{background:transparent;color:var(--fluor)}
-  .btn.primary{background:var(--fluor);color:var(--bg);border-color:var(--fluor);border-bottom-width:1px;padding-bottom:13px}
-  .btn.primary:hover{background:transparent;color:var(--fluor);border-color:var(--fluor)}
-  .btn.ghost{background:transparent;border-color:var(--line);border-bottom-width:1px;padding-bottom:13px;color:var(--text)}
-  .btn.ghost:hover{border-color:var(--text)}
-
-  .hero{position:relative;padding:60px 0 96px;overflow:hidden}
-  .hero .bignum{position:absolute;right:-60px;top:20px;font-size:min(46vw,560px);font-weight:900;font-style:italic;line-height:.8;color:transparent;-webkit-text-stroke:2px #2C3135;user-select:none;pointer-events:none}
-  .hero .kicker{color:var(--fluor);margin-bottom:28px}
-  .hero h1{position:relative;font-size:clamp(44px,7.4vw,92px);line-height:.95;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;max-width:900px}
-  .hero h1 span{color:var(--green2)}
-  .hero p.lead{position:relative;margin-top:32px;max-width:620px;font-size:clamp(17px,2vw,20px);color:#CFCFD2}
-  .hero .actions{position:relative;margin-top:20px;display:flex;gap:14px;flex-wrap:wrap}
-  .soon{position:relative;display:inline-flex;align-items:center;gap:10px;margin-top:28px;padding:8px 14px;border:1px solid var(--line);color:var(--text)}
-  .soon i{width:9px;height:9px;border-radius:50%;background:var(--fluor);box-shadow:0 0 0 0 rgba(212,255,31,.6);animation:pulse 2s infinite}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(212,255,31,.55)}70%{box-shadow:0 0 0 12px rgba(212,255,31,0)}100%{box-shadow:0 0 0 0 rgba(212,255,31,0)}}
-
-  section{padding:88px 0;border-top:1px solid var(--line)}
-  h2{font-size:clamp(30px,4.4vw,48px);line-height:1.05;font-weight:900;text-transform:uppercase;margin:14px 0 18px}
-  .sec-kicker{color:var(--fluor)}
-  .intro{max-width:640px;color:#CFCFD2;font-size:18px}
-
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
-  .card{background:var(--panel);border:1px solid var(--line);padding:32px 28px 30px;position:relative}
-  .card .num{color:var(--green2)}
-  .card h3{font-size:22px;font-weight:800;margin:16px 0 10px;text-transform:uppercase;letter-spacing:.02em}
-  .card p{color:var(--muted);font-size:16px}
-  .card::after{content:"";position:absolute;left:0;top:0;width:44px;height:3px;background:var(--fluor)}
-
-  .about{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
-  .stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
-  .stat{background:var(--bg);padding:30px 26px}
-  .stat b{display:block;font-size:48px;line-height:1;font-weight:900;color:var(--green2)}
-  .stat span{display:block;margin-top:10px;color:var(--muted);font-size:15px}
-  .about p{color:#CFCFD2;font-size:18px;margin-bottom:16px}
-
-  .contact{background:var(--green);border-top:3px solid var(--fluor)}
-  .contact .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
-  .contact .sec-kicker{color:var(--fluor)}
-  .contact p{max-width:560px;font-size:18px}
-  .contact .btn{background:var(--bg);border-color:var(--bg);border-bottom-color:var(--fluor)}
-  .contact .btn:hover{background:transparent;color:var(--text);border-color:var(--text)}
-  .contact .mail{display:block;margin-top:14px;font-size:15px;opacity:.9;text-decoration:none}
-
-  footer{padding:32px 0;color:var(--muted);font-size:14px}
-  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-
-  @media (max-width:860px){
-    .cards{grid-template-columns:1fr}
-    .about{grid-template-columns:1fr;gap:40px}
-    .hero{padding:44px 0 64px}
-    .hero p.lead{margin-top:22px}
-    .hero .bignum{right:-40px;top:40px}
-    header .btn{display:none}
-  }
-  @media (max-width:600px){ .hero .bignum{display:none} }
-</style>
+<link rel="stylesheet" href="/estilos.css">
 </head>
 <body>
 
-<div class="topbar mono">Estamos preparando la apertura · Madrid</div>
+<div class="topbar">Estamos preparando la apertura · Madrid</div>
 
 <header>
   <div class="wrap">
-    <a class="brand" href="#" aria-label="Z77 Madrid, inicio">
+    <a class="brand" href="/" aria-label="Z77 Madrid, inicio">
       <img src="z77_crema.png" alt="Z77">
-      <span class="mono" style="font-weight:600">Motos · Madrid</span>
+      <span>Motos · Madrid</span>
     </a>
-    <a class="btn primary cita-hd" href="https://javierdelrio-sketch.github.io/z77-taller-pruebas/cliente.html">Pedir cita</a>
+    <a class="btn primary small" href="https://javierdelrio-sketch.github.io/z77-taller-pruebas/cliente.html">Pedir cita</a>
   </div>
 </header>
 
@@ -112,13 +35,13 @@
     <div class="bignum" aria-hidden="true">77</div>
     <div class="wrap">
       <img class="hlogo" src="z77_crema_motos_madrid.png" alt="Z77 Motos · Madrid">
-      <div class="kicker mono">Taller y venta de motos · Madrid</div>
+      <div class="kicker">Taller y venta de motos · Madrid</div>
       <h1>Tu próxima moto. <span>Tu taller de confianza.</span></h1>
       <p class="lead">Un taller de motos con venta de moto nueva y de ocasión, hecho por gente de oficio. Citas que se cumplen, presupuestos claros y mecánicos que saben lo que tienen entre manos.</p>
-      <div class="soon mono"><i></i> Próximamente en Madrid</div>
+      <div class="soon"><i></i> Próximamente en Madrid</div>
       <p class="cita">Elige cuándo dejas tu moto. Del resto nos encargamos nosotros: organizamos tu moto en taller para que no te dé tiempo ni a echarla de menos.</p>
       <div class="actions">
-        <a class="btn primary cita-btn" href="https://javierdelrio-sketch.github.io/z77-taller-pruebas/cliente.html">Pedir cita</a>
+        <a class="btn primary" href="https://javierdelrio-sketch.github.io/z77-taller-pruebas/cliente.html">Pedir cita</a>
         <a class="btn" href="#contacto">Quiero que me aviséis</a>
         <a class="btn ghost" href="#que-sera">Qué será Z77</a>
       </div>
@@ -127,22 +50,19 @@
 
   <section id="que-sera">
     <div class="wrap">
-      <div class="sec-kicker mono">Qué será Z77</div>
+      <div class="kicker">Qué será Z77</div>
       <h2>La postventa que te gustaría encontrar</h2>
       <p class="intro">Nace de años viendo cómo funciona —y cómo no— la postventa de motos en Madrid. Z77 va a ser lo contrario: orden, oficio y trato directo.</p>
       <div class="cards">
         <article class="card">
-          <div class="num mono">01</div>
           <h3>Taller</h3>
           <p>Mantenimiento, diagnosis y reparación por mecánicos con formación de marca. Te decimos qué tiene tu moto y cuánto cuesta antes de tocarla.</p>
         </article>
         <article class="card">
-          <div class="num mono">02</div>
           <h3>Venta</h3>
           <p>Motos nuevas y de ocasión. Las de ocasión pasan antes por nuestro taller, para que sepas exactamente lo que te llevas.</p>
         </article>
         <article class="card">
-          <div class="num mono">03</div>
           <h3>Trato directo</h3>
           <p>Cita que se respeta, seguimiento de tu moto mientras está con nosotros y alguien que te coge el teléfono.</p>
         </article>
@@ -153,7 +73,7 @@
   <section>
     <div class="wrap about">
       <div>
-        <div class="sec-kicker mono">Quién está detrás</div>
+        <div class="kicker">Quién está detrás</div>
         <h2>Oficio de taller, no de folleto</h2>
         <p>Detrás de Z77 hay más de veinte años en la postventa de marcas premium: recepción, asesoría de servicio, jefatura de taller y formación de técnicos.</p>
         <p>Y un número, el 77, que viene de los circuitos. Porque esto empezó, como casi todo, por amor a las motos.</p>
@@ -168,25 +88,29 @@
   </section>
 
   <section id="contacto" class="contact">
-    <div class="wrap">
+    <div class="wrap"><div class="panel">
       <div>
-        <div class="sec-kicker mono">Contacto</div>
+        <div class="kicker">Contacto</div>
         <h2>¿Hablamos?</h2>
         <p>Si quieres que te avisemos cuando abramos —o si eres marca, proveedor o quieres formar parte del proyecto— escríbenos.</p>
+        <p class="nota">Usamos tu correo solo para contestarte y, si lo pides, avisarte de la apertura. Más información en la <a href="/privacidad.html">política de privacidad</a>.</p>
       </div>
       <div>
         <a class="btn" href="mailto:info@z77motos.com?subject=Z77%20Madrid">Escríbenos</a>
         <a class="mail" href="mailto:info@z77motos.com">info@z77motos.com</a>
       </div>
-    </div>
+    </div></div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
     <span>© 2026 Z77 Madrid</span>
-    <a href="#" onclick="scrollTo(0,0);return false" style="text-decoration:none">Volver arriba</a>
-    <span>z77motos.com</span>
+    <nav aria-label="Información legal">
+      <a href="/aviso-legal.html">Aviso legal</a>
+      <a href="/privacidad.html">Privacidad</a>
+      <a href="/privacidad.html#cookies">Cookies</a>
+    </nav>
   </div>
 </footer>
 
